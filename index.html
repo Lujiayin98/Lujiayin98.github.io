@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>鲁佳茵 · 个人网站</title>
+<style>
+  :root{
+    --navy-900:#081223;
+    --navy-800:#0d1f3c;
+    --navy-700:#143059;
+    --accent:#38bdf8;
+    --accent-soft:rgba(56,189,248,.16);
+    --text:#e8f1fb;
+    --text-dim:#a9bfd6;
+    --line:rgba(148,184,220,.18);
+    --card:rgba(20,48,89,.55);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+    background:var(--navy-900);
+    color:var(--text);
+    line-height:1.7;
+  }
+  .container{max-width:1080px;margin:0 auto;padding:0 24px}
+
+  /* ===== 首屏 Hero（蓝天白云背景） ===== */
+  .hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden}
+  .hero-bg{
+    position:absolute;inset:0;
+    background-image:
+      linear-gradient(rgba(15,35,60,.42),rgba(15,35,60,.58)),
+      url("https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/B4SCbFBLdoYJ9Uxr8FNc57GJnjg");
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    z-index:0;
+  }
+  .hero-inner{position:relative;z-index:1;width:100%}
+  .hero-unit{font-size:15px;letter-spacing:.12em;color:var(--accent);margin-bottom:18px}
+  .hero-name{font-size:clamp(40px,7vw,64px);font-weight:800;letter-spacing:.04em;margin-bottom:10px}
+  .hero-tag{font-size:clamp(18px,3vw,24px);color:var(--text-dim);margin-bottom:20px}
+  .hero-desc{max-width:560px;color:var(--text-dim);margin-bottom:32px}
+  .hero-actions{display:flex;gap:16px;flex-wrap:wrap}
+  .btn{display:inline-block;padding:12px 28px;border-radius:10px;text-decoration:none;font-size:15px;transition:all .25s}
+  .btn-primary{background:var(--accent);color:var(--navy-900);font-weight:600}
+  .btn-primary:hover{background:#7dd3fc}
+  .btn-ghost{border:1px solid var(--line);color:var(--text)}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+
+  /* ===== 通用区块 ===== */
+  .section{padding:96px 0}
+  .section-alt{background:var(--navy-800)}
+  .section-head{text-align:center;margin-bottom:52px}
+  .section-head h2{font-size:30px;font-weight:700;margin-bottom:8px}
+  .section-sub{color:var(--text-dim);font-size:15px}
+
+  /* ===== 关于我 ===== */
+  .about-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:28px}
+  .about-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px}
+  .about-card p+p{margin-top:14px}
+  .about-list{list-style:none}
+  .about-list li{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line)}
+  .about-list li:last-child{border-bottom:none}
+  .about-list .label{color:var(--text-dim)}
+  .about-list .value{font-weight:600}
+
+  /* ===== 课程 ===== */
+  .courses-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .course-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px;transition:transform .25s,border-color .25s}
+  .course-card:hover{transform:translateY(-6px);border-color:var(--accent)}
+  .course-index{font-size:14px;color:var(--accent);letter-spacing:.1em;margin-bottom:14px}
+  .course-card h3{font-size:19px;margin-bottom:12px}
+  .course-card p{color:var(--text-dim);font-size:14px;margin-bottom:18px}
+  .course-tags{display:flex;gap:10px;flex-wrap:wrap}
+  .tag{font-size:13px;color:var(--accent);background:var(--accent-soft);padding:5px 12px;border-radius:20px}
+
+  /* ===== 数据统计 ===== */
+  .stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .stat-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:36px 20px;text-align:center}
+  .stat-number{font-size:40px;font-weight:800;color:var(--accent)}
+  .stat-label{color:var(--text-dim);margin-top:8px}
+
+  /* ===== 联系方式 ===== */
+  .contact-card{max-width:640px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:32px}
+  .contact-line{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+  .contact-line:last-child{border-bottom:none}
+  .contact-label{color:var(--text-dim)}
+  .contact-value{font-weight:600;text-align:right}
+  .contact-value a{color:var(--text);text-decoration:none}
+  .contact-value a:hover{color:var(--accent)}
+
+  /* ===== 页脚 ===== */
+  .footer{padding:32px 0;text-align:center;color:var(--text-dim);border-top:1px solid var(--line)}
+
+  /* ===== 滚动显现动画 ===== */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.show{opacity:1;transform:translateY(0)}
+
+  /* ===== 响应式 ===== */
+  @media (max-width:820px){
+    .about-grid,.courses-grid,.stats-grid{grid-template-columns:1fr}
+    .section{padding:64px 0}
+    .contact-line{flex-direction:column;gap:4px}
+    .contact-value{text-align:left}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== 首屏 Hero ===== -->
+<header class="hero" id="hero">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="container hero-inner">
+    <div class="hero-text reveal">
+      <p class="hero-unit">郑州信息科技职业学院 · 信息工程与人工智能学院</p>
+      <h1 class="hero-name">鲁佳茵</h1>
+      <p class="hero-tag">信息安全技术应用</p>
+      <p class="hero-desc">专注网络安全基础、Web 应用安全与系统实践，以课程学习与实验项目积累专业能力。</p>
+      <div class="hero-actions">
+        <a href="#about" class="btn btn-primary">了解更多</a>
+        <a href="#contact" class="btn btn-ghost">联系我</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ===== 关于我 ===== -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>关于我</h2>
+        <p class="section-sub">个人简介</p>
+      </div>
+      <div class="about-grid">
+        <div class="about-card reveal">
+          <p>我是郑州信息科技职业学院信息工程与人工智能学院的学生，专业方向为信息安全技术应用。在校期间围绕网络原理、操作系统、Web 安全等课程开展学习与实验，注重把理论知识落到可操作的实验环境中。</p>
+          <p>学习上习惯按步骤拆解问题，先理解原理再动手验证；希望持续积累安全测试与系统运维方面的实践经验，形成扎实、规范的专业基础。</p>
+        </div>
+        <div class="about-card reveal">
+          <ul class="about-list">
+            <li><span class="label">姓名</span><span class="value">鲁佳茵</span></li>
+            <li><span class="label">单位</span><span class="value">郑州信息科技职业学院</span></li>
+            <li><span class="label">院系</span><span class="value">信息工程与人工智能学院</span></li>
+            <li><span class="label">方向</span><span class="value">信息安全技术应用</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 我的课程 ===== -->
+  <section class="section section-alt" id="courses">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>我的课程</h2>
+        <p class="section-sub">在校主要学习与实践方向</p>
+      </div>
+      <div class="courses-grid">
+        <article class="course-card reveal">
+          <div class="course-index">01</div>
+          <h3>网络安全基础</h3>
+          <p>学习 TCP/IP 协议、网络设备配置与常见安全威胁，理解网络通信过程中的风险点与防护思路。</p>
+          <div class="course-tags">
+            <span class="tag">网络协议</span>
+            <span class="tag">路由交换</span>
+          </div>
+        </article>
+        <article class="course-card reveal">
+          <div class="course-index">02</div>
+          <h3>Web 应用安全</h3>
+          <p>围绕常见 Web 漏洞开展原理学习与靶场复现，包括注入、跨站脚本与文件上传等基础类型。</p>
+          <div class="course-tags">
+            <span class="tag">Web 漏洞</span>
+            <span class="tag">靶场实验</span>
+          </div>
+        </article>
+        <article class="course-card reveal">
+          <div class="course-index">03</div>
+          <h3>操作系统与实践</h3>
+          <p>练习 Linux 基础命令、服务配置与日志查看，结合实验任务熟悉系统层面的安全排查方法。</p>
+          <div class="course-tags">
+            <span class="tag">Linux</span>
+            <span class="tag">系统运维</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 数据统计 ===== -->
+  <section class="section" id="stats">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>学习数据</h2>
+        <p class="section-sub">以下为课程学习阶段的示例统计</p>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card reveal">
+          <div class="stat-number" data-count="12">0</div>
+          <div class="stat-label">完成课程门数</div>
+        </div>
+        <div class="stat-card reveal">
+          <div class="stat-number" data-count="18">0</div>
+          <div class="stat-label">课程实验项目</div>
+        </div>
+        <div class="stat-card reveal">
+          <div class="stat-number" data-count="9">0</div>
+          <div class="stat-label">掌握常用工具</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 联系方式 ===== -->
+  <section class="section section-alt" id="contact">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>联系方式</h2>
+        <p class="section-sub">欢迎交流学习与课程合作</p>
+      </div>
+      <div class="contact-card reveal">
+        <div class="contact-line">
+          <span class="contact-label">电子邮箱</span>
+          <a href="mailto:2217897561@qq.com" class="contact-value">2217897561@qq.com</a>
+        </div>
+        <div class="contact-line">
+          <span class="contact-label">所在院校</span>
+          <span class="contact-value">郑州信息科技职业学院</span>
+        </div>
+        <div class="contact-line">
+          <span class="contact-label">所属院系</span>
+          <span class="contact-value">信息工程与人工智能学院</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <p>鲁佳茵 · 信息安全技术应用 · 个人网站示例</p>
+  </div>
+</footer>
+
+<script>
+  // 区块滚动淡入：IntersectionObserver 给 .reveal 加 .show
+  var revealEls = document.querySelectorAll('.reveal');
+
+  if ('IntersectionObserver' in window) {
+    var revealObserver = new IntersectionObserver(function (entries, observer) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.15,
+      rootMargin: '0px 0px -40px 0px'
+    });
+
+    revealEls.forEach(function (el) {
+      revealObserver.observe(el);
+    });
+  } else {
+    revealEls.forEach(function (el) {
+      el.classList.add('show');
+    });
+  }
+
+  // 数据统计：进入视口后数字从 0 滚动到目标值
+  function animateCount(el) {
+    var target = parseInt(el.getAttribute('data-count'), 10) || 0;
+    var duration = 1200;
+    var start = null;
+
+    function step(timestamp) {
+      if (!start) start = timestamp;
+      var progress = Math.min((timestamp - start) / duration, 1);
+      var current = Math.round(progress * target);
+      el.textContent = current;
+      if (progress < 1) {
+        requestAnimationFrame(step);
+      } else {
+        el.textContent = target;
+      }
+    }
+
+    requestAnimationFrame(step);
+  }
+
+  var statNumbers = document.querySelectorAll('.stat-number');
+
+  if ('IntersectionObserver' in window) {
+    var statObserver = new IntersectionObserver(function (entries, observer) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          animateCount(entry.target);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.4
+    });
+
+    statNumbers.forEach(function (el) {
+      statObserver.observe(el);
+    });
+  } else {
+    statNumbers.forEach(function (el) {
+      el.textContent = el.getAttribute('data-count');
+    });
+  }
+</script>
+</body>
+</html>
